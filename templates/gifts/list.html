@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}Подаръци{% endblock %}
+
+{% block content %}
+    <div class="page-head">
+        <h2>🎁 Каталог с подаръци</h2>
+        <a class="btn" href="{{ url_for('gifts.new_gift') }}">➕ Добави подарък</a>
+    </div>
+
+    <!-- Филтър по вид подарък; избраният вид е маркиран -->
+    <nav class="filters">
+        <a href="{{ url_for('gifts.list_gifts') }}"
+           {% if not catalog.selected %}class="active"{% endif %}>Всички</a>
+        {% for c in catalog.categories %}
+            <a href="{{ url_for('gifts.list_gifts', category=c) }}"
+               {% if catalog.selected == c %}class="active"{% endif %}>{{ c }}</a>
+        {% endfor %}
+    </nav>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Име</th>
+                <th>Вид</th>
+                <th>Детайли</th>
+                <th>Цена</th>
+                <th>Време</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for gift in catalog.gifts %}
+                <tr>
+                    <td>{{ gift.name }}</td>
+                    <td><span class="badge">{{ gift.category() }}</span></td>
+                    <td>{{ gift.details() }}</td>
+                    <td>{{ gift.price_text }}</td>
+                    <td>{{ gift.production_time() }} ч.</td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="5" class="empty">Няма подаръци от този вид.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

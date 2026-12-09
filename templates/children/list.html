@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Деца{% endblock %}
+
+{% block content %}
+    <div class="page-head">
+        <h2>👧 Деца</h2>
+        <a class="btn" href="{{ url_for('children.new_child') }}">➕ Добави дете</a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Име</th>
+                <th>Възраст</th>
+                <th>Град</th>
+                <th>Поведение</th>
+                <th>Статус</th>
+                <th>Желания</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for child in children %}
+                <tr>
+                    <td><a href="{{ url_for('children.detail', child_id=child.id) }}">{{ child.name }}</a></td>
+                    <td>{{ child.age }}</td>
+                    <td>{{ child.city }}</td>
+                    <td>{{ child.behavior }}</td>
+                    <td>
+                        {% if child.is_nice %}
+                            <span class="badge badge-nice">Добро дете</span>
+                        {% else %}
+                            <span class="badge badge-naughty">Лошо дете</span>
+                        {% endif %}
+                    </td>
+                    <td>
+                        <!-- Имената на подаръците, разделени със запетая -->
+                        {% for gift in child.wishes %}{{ gift.name }}{% if not loop.last %}, {% endif %}{% else %}—{% endfor %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr>
+                    <td colspan="6" class="empty">Все още няма деца.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}

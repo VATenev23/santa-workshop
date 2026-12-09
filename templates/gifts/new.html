@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+
+{% block title %}Нов подарък{% endblock %}
+
+{% block content %}
+    <h2>🎁 Нов подарък</h2>
+
+    {% if form_info.selected is none %}
+        <!-- Стъпка 1: избор на вид подарък -->
+        <p>Какъв подарък ще изработват елфите?</p>
+        <div class="choices">
+            {% for o in form_info.options %}
+                <a class="btn" href="{{ url_for('gifts.new_gift', category=o.category) }}">{{ o.category }}</a>
+            {% endfor %}
+        </div>
+    {% else %}
+        <!-- Стъпка 2: полетата за избрания вид -->
+        <form class="card form" method="post" action="{{ url_for('gifts.new_gift') }}">
+            <input type="hidden" name="category" value="{{ form_info.selected.category }}">
+
+            <p>Вид: <span class="badge">{{ form_info.selected.category }}</span>
+               <a href="{{ url_for('gifts.new_gift') }}">Смени вида</a></p>
+
+            <label for="name">Име</label>
+            <input type="text" id="name" name="name" value="{{ form.get('name', '') }}" required>
+
+            <label for="price">Цена (€)</label>
+            <input type="number" id="price" name="price" step="0.01" min="0"
+                   value="{{ form.get('price', '') }}" required>
+
+            <!-- Полето, което е специфично за вида подарък -->
+            <label for="{{ form_info.selected.field }}">{{ form_info.selected.label }}</label>
+            <input type="number" id="{{ form_info.selected.field }}" name="{{ form_info.selected.field }}"
+                   step="any" value="{{ form.get(form_info.selected.field, '') }}" required>
+
+            <div class="form-actions">
+                <button type="submit" class="btn">💾 Запази</button>
+                <a href="{{ url_for('gifts.list_gifts') }}">Отказ</a>
+            </div>
+        </form>
+    {% endif %}
+{% endblock %}

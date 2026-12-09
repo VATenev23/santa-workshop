@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Работилницата на Дядо Коледа{% endblock %}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Заглавие и меню – еднакви на всяка страница -->
+    <header class="site-header">
+        <div class="container">
+            <h1 class="logo">
+                <a href="{{ url_for('main.index') }}">🎄 Работилницата на Дядо Коледа</a>
+            </h1>
+            <nav class="menu">
+                <a href="{{ url_for('main.index') }}">Начало</a>
+                <a href="{{ url_for('gifts.list_gifts') }}">Подаръци</a>
+                <a href="{{ url_for('children.list_children') }}">Деца</a>
+                <a href="{{ url_for('main.sleigh_route') }}">Маршрут на шейната</a>
+                <a href="{{ url_for('main.report') }}">Отчет</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- Съобщения за успех или грешка (flash) -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% for category, message in messages %}
+                <div class="flash flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endwith %}
+
+        <!-- Тук всяка страница поставя своето съдържание -->
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="container">🎅 Весела Коледа! ❄️</div>
+    </footer>
+</body>
+</html>

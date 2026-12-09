@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <!-- Приветствие и обратно броене -->
+    <section class="hero">
+        <h2>Добре дошли, елфи! 🧝</h2>
+        <p>Тук подготвяме подаръците, четем писмата на децата и товарим шейната.</p>
+        <p class="countdown">⏰ {{ countdown.text }}</p>
+    </section>
+
+    <!-- Карти с връзки към частите на приложението -->
+    <section class="cards">
+        <a class="card card-link" href="{{ url_for('gifts.list_gifts') }}">
+            <span class="card-icon">🎁</span>
+            <h3>Подаръци</h3>
+            <p>Каталог с играчки, книги, сладкиши и пъзели.</p>
+        </a>
+        <a class="card card-link" href="{{ url_for('children.list_children') }}">
+            <span class="card-icon">👧</span>
+            <h3>Деца</h3>
+            <p>Добри и лоши дела, писма до Дядо Коледа.</p>
+        </a>
+        <a class="card card-link" href="{{ url_for('main.sleigh_route') }}">
+            <span class="card-icon">🛷</span>
+            <h3>Маршрут на шейната</h3>
+            <p>Подаръците, подредени по градове.</p>
+        </a>
+        <a class="card card-link" href="{{ url_for('main.report') }}">
+            <span class="card-icon">📋</span>
+            <h3>Отчет</h3>
+            <p>Колко работа чака елфите в работилницата.</p>
+        </a>
+    </section>
+{% endblock %}

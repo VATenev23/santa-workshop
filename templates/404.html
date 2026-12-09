@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+
+{% block title %}Страницата не е намерена{% endblock %}
+
+{% block content %}
+    <section class="hero">
+        <p class="big-emoji">☃️</p>
+        <h2>Страницата не е намерена</h2>
+        <p>Изглежда снежният човек е затрупал тази страница със сняг.</p>
+        <a class="btn" href="{{ url_for('main.index') }}">🏠 Към началото</a>
+    </section>
+{% endblock %}

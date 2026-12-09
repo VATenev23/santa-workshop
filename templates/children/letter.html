@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block title %}Писмо – {{ child.name }}{% endblock %}
+
+{% block content %}
+    <h2>✉️ Писмо до Дядо Коледа от {{ child.name }}</h2>
+
+    {% if child.wishes_left == 0 %}
+        <!-- Писмото вече има максималния брой желания -->
+        <section class="card">
+            <p>Писмото е пълно – вече има максималния брой желания. За да избереш други подаръци, първо изчисти писмото.</p>
+            <form class="inline-form" method="post" action="{{ url_for('children.clear_letter', child_id=child.id) }}">
+                <button type="submit" class="btn btn-light">🗑️ Изчисти писмото</button>
+            </form>
+        </section>
+    {% else %}
+        <form class="card form" method="post" action="{{ url_for('children.letter', child_id=child.id) }}">
+            <p>Можеш да избереш още <strong>{{ child.wishes_left }}</strong>.</p>
+
+            <!-- Един ред за всеки подарък от каталога -->
+            {% for option in options %}
+                <div class="option {% if not option.allowed %}option-disabled{% endif %}">
+                    <input type="checkbox" id="gift-{{ option.gift.id }}" name="gift_ids"
+                           value="{{ option.gift.id }}" {% if not option.allowed %}disabled{% endif %}>
+                    <label for="gift-{{ option.gift.id }}">
+                        {{ option.gift.describe() }} – {{ option.gift.price_text }}
+                    </label>
+                    {% if option.note %}
+                        <span class="note">{{ option.note }}</span>
+                    {% endif %}
+                </div>
+            {% else %}
+                <p class="empty">В каталога още няма подаръци.</p>
+            {% endfor %}
+
+            <div class="form-actions">
+                <button type="submit" class="btn">🎅 Изпрати писмото</button>
+            </div>
+        </form>
+    {% endif %}
+
+    <a href="{{ url_for('children.detail', child_id=child.id) }}">← Обратно към {{ child.name }}</a>
+{% endblock %}

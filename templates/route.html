@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Маршрут на шейната{% endblock %}
+
+{% block content %}
+    <h2>🛷 Маршрут на шейната</h2>
+
+    <!-- Товар на шейната – числата идват от модела -->
+    <section class="stats">
+        <div class="stat"><span class="stat-value">{{ route.capacity_kg }} кг</span>капацитет</div>
+        <div class="stat"><span class="stat-value">{{ route.loaded_kg }} кг</span>натоварени ({{ route.loaded_count }} подаръка)</div>
+        <div class="stat"><span class="stat-value">{{ route.free_kg }} кг</span>свободно място</div>
+    </section>
+
+    <!-- По една карта за всеки град -->
+    <section class="cards">
+        {% for stop in route.cities %}
+            <div class="card">
+                <h3>📍 {{ stop.city }}</h3>
+                <p class="muted">Тегло: {{ stop.weight_kg }} кг</p>
+                {% for item in stop.children %}
+                    <h4>{{ item.child.name }}</h4>
+                    <ul class="gift-list">
+                        {% for gift in item.gifts %}
+                            <li>{{ gift.describe() }}</li>
+                        {% else %}
+                            <li>Няма подаръци.</li>
+                        {% endfor %}
+                    </ul>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="empty">Няма градове за посещение.</p>
+        {% endfor %}
+    </section>
+
+    <!-- Подаръци, които не се побраха в шейната -->
+    <section class="card">
+        <h3>⚠️ Останаха на земята</h3>
+        <ul>
+            {% for item in route.left_behind %}
+                <li>{{ item.child_name }} – {{ item.gift.describe() }}</li>
+            {% else %}
+                <li>Всичко се побра! 🎉</li>
+            {% endfor %}
+        </ul>
+    </section>
+{% endblock %}

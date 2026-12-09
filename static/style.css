@@ -1,0 +1,354 @@
+/* =========================================================
+   Коледен дизайн на Работилницата на Дядо Коледа
+   ========================================================= */
+
+/* ---------- 1. Цветове (променливи) ---------- */
+:root {
+    --red: #b3001b;
+    --red-dark: #8a0015;
+    --green: #1f6f43;
+    --green-light: #e6f3ec;
+    --gold: #d4a017;
+    --white: #ffffff;
+    --snow: #f7f5f0;
+    --text: #2b2b2b;
+    --muted: #6b6b6b;
+    --border: #e2ddd2;
+}
+
+/* ---------- 2. Общи настройки ---------- */
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--text);
+    background: var(--snow);
+}
+
+a { color: var(--green); }
+
+h2, h3, h4 {
+    color: var(--red);
+    margin-top: 0;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+main.container {
+    padding-top: 24px;
+    padding-bottom: 40px;
+}
+
+/* ---------- 3. Заглавна лента и меню ---------- */
+.site-header {
+    background: var(--red);
+    border-bottom: 5px solid var(--gold);
+    padding: 14px 0;
+}
+
+.site-header .container {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.logo {
+    margin: 0;
+    font-size: 1.5em;
+}
+
+.logo a {
+    color: var(--white);
+    text-decoration: none;
+}
+
+.menu a {
+    color: var(--white);
+    text-decoration: none;
+    padding: 6px 12px;
+    border-radius: 20px;
+}
+
+.menu a:hover { background: var(--green); }
+
+/* ---------- 4. Долна лента ---------- */
+.site-footer {
+    background: var(--green);
+    color: var(--white);
+    text-align: center;
+    padding: 14px 0;
+    border-top: 5px solid var(--gold);
+}
+
+/* ---------- 5. Съобщения (flash) ---------- */
+.flash {
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    border-radius: 8px;
+    border-left: 6px solid;
+    font-weight: bold;
+}
+
+.flash-success {
+    background: var(--green-light);
+    border-color: var(--green);
+    color: var(--green);
+}
+
+.flash-error {
+    background: #fde8eb;
+    border-color: var(--red);
+    color: var(--red);
+}
+
+/* ---------- 6. Начална страница ---------- */
+.hero {
+    text-align: center;
+    background: var(--white);
+    border: 2px dashed var(--gold);
+    border-radius: 12px;
+    padding: 30px 20px;
+    margin-bottom: 24px;
+}
+
+.countdown {
+    font-size: 2em;
+    font-weight: bold;
+    color: var(--green);
+    margin: 10px 0 0;
+}
+
+.big-emoji {
+    font-size: 4em;
+    margin: 0;
+}
+
+/* ---------- 7. Карти ---------- */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-top: 4px solid var(--green);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.cards .card { margin-bottom: 0; }
+
+.card-link {
+    display: block;
+    color: var(--text);
+    text-decoration: none;
+    text-align: center;
+}
+
+.card-link:hover {
+    border-top-color: var(--red);
+    transform: translateY(-3px);
+}
+
+.card-icon { font-size: 2.5em; }
+
+/* ---------- 8. Статистики (отчет и шейна) ---------- */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.stat {
+    background: var(--green);
+    color: var(--white);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+}
+
+.stat-value {
+    display: block;
+    font-size: 1.6em;
+    font-weight: bold;
+    color: var(--gold);
+}
+
+/* ---------- 9. Таблици ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    margin-bottom: 20px;
+}
+
+th, td {
+    padding: 10px 12px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+}
+
+th {
+    background: var(--green);
+    color: var(--white);
+}
+
+tbody tr:nth-child(even) { background: var(--snow); }
+tbody tr:hover { background: #fff6dc; }
+
+.empty,
+.muted {
+    color: var(--muted);
+    font-style: italic;
+}
+
+/* ---------- 10. Бутони ---------- */
+.btn {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    border: none;
+    border-radius: 6px;
+    padding: 9px 18px;
+    font-size: 1em;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn:hover { background: var(--red-dark); }
+.btn-green { background: var(--green); }
+.btn-red { background: var(--red); }
+
+.btn-light {
+    background: var(--white);
+    color: var(--red);
+    border: 2px solid var(--red);
+}
+
+/* ---------- 11. Значки (badge) ---------- */
+.badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 0.85em;
+    background: var(--gold);
+    color: var(--white);
+}
+
+.badge-nice { background: var(--green); }
+.badge-naughty { background: var(--red); }
+
+/* ---------- 12. Форми ---------- */
+.form { max-width: 500px; }
+
+.form label {
+    display: block;
+    font-weight: bold;
+    margin-top: 12px;
+}
+
+.form input[type="text"],
+.form input[type="number"] {
+    width: 100%;
+    padding: 8px 10px;
+    margin-top: 4px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 1em;
+}
+
+.form input:focus { outline: 2px solid var(--gold); }
+
+.form-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.inline-form {
+    display: inline-flex;
+    gap: 10px;
+    margin: 0;
+}
+
+/* ---------- 13. Филтри и избор на вид ---------- */
+.page-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+
+.filters,
+.choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.filters a {
+    padding: 5px 14px;
+    border: 2px solid var(--green);
+    border-radius: 20px;
+    text-decoration: none;
+}
+
+.filters a.active {
+    background: var(--green);
+    color: var(--white);
+}
+
+/* ---------- 14. Писмо – подаръци за избор ---------- */
+.option {
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+}
+
+.form .option label {
+    display: inline;
+    font-weight: normal;
+}
+
+.option-disabled label {
+    color: var(--muted);
+    text-decoration: line-through;
+}
+
+.note {
+    display: block;
+    font-size: 0.85em;
+    color: var(--red);
+}
+
+.gift-list li { margin-bottom: 4px; }
+
+/* ---------- 15. Малки екрани ---------- */
+@media (max-width: 600px) {
+    .logo { font-size: 1.2em; }
+    .countdown { font-size: 1.4em; }
+
+    th, td {
+        padding: 6px;
+        font-size: 0.9em;
+    }
+}
