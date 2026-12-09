@@ -41,7 +41,7 @@ class Elf:
     @property
     def total_hours(self):
         # Полиморфизъм: всеки подарък сам знае времето си.
-        return round(sum(gift.production_time() for gift in self.__tasks), 1)
+        return round(float(sum(gift.production_time() for gift in self.__tasks)), 1)
 
     @property
     def specialty_label(self):

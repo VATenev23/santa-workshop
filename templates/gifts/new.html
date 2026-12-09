@@ -3,29 +3,29 @@
 {% block title %}Нов подарък{% endblock %}
 
 {% block content %}
-    <h2>🎁 Нов подарък</h2>
+    <h2>Нов подарък</h2>
 
     {% if form_info.selected is none %}
         <!-- Стъпка 1: избор на вид подарък -->
-        <p>Какъв подарък ще изработват елфите?</p>
-        <div class="choices">
+        <p>Изберете вида на подаръка:</p>
+        <p class="actions">
             {% for o in form_info.options %}
-                <a class="btn" href="{{ url_for('gifts.new_gift', category=o.category) }}">{{ o.category }}</a>
+                <a class="btn btn-outline" href="{{ url_for('gifts.new_gift', category=o.category) }}">{{ o.category }}</a>
             {% endfor %}
-        </div>
+        </p>
     {% else %}
         <!-- Стъпка 2: полетата за избрания вид -->
-        <form class="card form" method="post" action="{{ url_for('gifts.new_gift') }}">
-            <input type="hidden" name="category" value="{{ form_info.selected.category }}">
+        <p>Вид: <strong>{{ form_info.selected.category }}</strong>
+           (<a href="{{ url_for('gifts.new_gift') }}">смени</a>)</p>
 
-            <p>Вид: <span class="badge">{{ form_info.selected.category }}</span>
-               <a href="{{ url_for('gifts.new_gift') }}">Смени вида</a></p>
+        <form class="form" method="post" action="{{ url_for('gifts.new_gift') }}">
+            <input type="hidden" name="category" value="{{ form_info.selected.category }}">
 
             <label for="name">Име</label>
             <input type="text" id="name" name="name" value="{{ form.get('name', '') }}" required>
 
             <label for="price">Цена (€)</label>
-            <input type="number" id="price" name="price" step="0.01" min="0"
+            <input type="number" id="price" name="price" step="0.01"
                    value="{{ form.get('price', '') }}" required>
 
             <!-- Полето, което е специфично за вида подарък -->
@@ -33,8 +33,8 @@
             <input type="number" id="{{ form_info.selected.field }}" name="{{ form_info.selected.field }}"
                    step="any" value="{{ form.get(form_info.selected.field, '') }}" required>
 
-            <div class="form-actions">
-                <button type="submit" class="btn">💾 Запази</button>
+            <div class="actions">
+                <button type="submit" class="btn">Запази</button>
                 <a href="{{ url_for('gifts.list_gifts') }}">Отказ</a>
             </div>
         </form>

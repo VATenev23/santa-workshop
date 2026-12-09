@@ -3,46 +3,64 @@
 {% block title %}Маршрут на шейната{% endblock %}
 
 {% block content %}
-    <h2>🛷 Маршрут на шейната</h2>
+    <h2>Маршрут на шейната</h2>
 
     <!-- Товар на шейната – числата идват от модела -->
-    <section class="stats">
-        <div class="stat"><span class="stat-value">{{ route.capacity_kg }} кг</span>капацитет</div>
-        <div class="stat"><span class="stat-value">{{ route.loaded_kg }} кг</span>натоварени ({{ route.loaded_count }} подаръка)</div>
-        <div class="stat"><span class="stat-value">{{ route.free_kg }} кг</span>свободно място</div>
+    <section class="figures">
+        <div class="figure">
+            <span class="figure-value">{{ route.loaded_kg }} кг</span>
+            <span class="figure-label">натоварени ({{ route.loaded_count }} подаръка)</span>
+        </div>
+        <div class="figure">
+            <span class="figure-value">{{ route.free_kg }} кг</span>
+            <span class="figure-label">свободно място</span>
+        </div>
+        <div class="figure">
+            <span class="figure-value">{{ route.capacity_kg }} кг</span>
+            <span class="figure-label">капацитет на шейната</span>
+        </div>
     </section>
 
-    <!-- По една карта за всеки град -->
-    <section class="cards">
-        {% for stop in route.cities %}
-            <div class="card">
-                <h3>📍 {{ stop.city }}</h3>
-                <p class="muted">Тегло: {{ stop.weight_kg }} кг</p>
+    <!-- Спирките по градове -->
+    <table>
+        <thead>
+            <tr><th>Град</th><th>Дете</th><th>Подаръци</th></tr>
+        </thead>
+        <tbody>
+            {% for stop in route.cities %}
                 {% for item in stop.children %}
-                    <h4>{{ item.child.name }}</h4>
-                    <ul class="gift-list">
-                        {% for gift in item.gifts %}
-                            <li>{{ gift.describe() }}</li>
-                        {% else %}
-                            <li>Няма подаръци.</li>
-                        {% endfor %}
-                    </ul>
+                    <tr>
+                        <td>
+                            {% if loop.first %}
+                                <strong>{{ stop.city }}</strong><br>
+                                <span class="muted">{{ stop.weight_kg }} кг</span>
+                            {% endif %}
+                        </td>
+                        <td>{{ item.child.name }}</td>
+                        <td>
+                            {% for gift in item.gifts %}
+                                {{ gift.name }} <span class="muted">({{ gift.weight() }} кг)</span>{% if not loop.last %}<br>{% endif %}
+                            {% else %}
+                                <span class="empty">няма подаръци</span>
+                            {% endfor %}
+                        </td>
+                    </tr>
                 {% endfor %}
-            </div>
-        {% else %}
-            <p class="empty">Няма градове за посещение.</p>
-        {% endfor %}
-    </section>
+            {% else %}
+                <tr><td colspan="3" class="empty">Няма градове за посещение.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
 
     <!-- Подаръци, които не се побраха в шейната -->
-    <section class="card">
-        <h3>⚠️ Останаха на земята</h3>
-        <ul>
+    <h3>Не се побраха в шейната</h3>
+    {% if route.left_behind %}
+        <table>
             {% for item in route.left_behind %}
-                <li>{{ item.child_name }} – {{ item.gift.describe() }}</li>
-            {% else %}
-                <li>Всичко се побра! 🎉</li>
+                <tr><td>{{ item.child_name }}</td><td>{{ item.gift.name }} ({{ item.gift.weight() }} кг)</td></tr>
             {% endfor %}
-        </ul>
-    </section>
+        </table>
+    {% else %}
+        <p class="muted">Всички подаръци се побраха.</p>
+    {% endif %}
 {% endblock %}

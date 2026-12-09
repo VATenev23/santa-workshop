@@ -1,34 +1,41 @@
 {% extends "base.html" %}
 
 {% block content %}
-    <!-- Приветствие и обратно броене -->
-    <section class="hero">
-        <h2>Добре дошли, елфи! 🧝</h2>
-        <p>Тук подготвяме подаръците, четем писмата на децата и товарим шейната.</p>
-        <p class="countdown">⏰ {{ countdown.text }}</p>
+    <!-- Приветствие и обратно броене (числото идва от модела) -->
+    <section class="intro">
+        <div class="countdown">
+            {% if countdown.days == 0 %}
+                <span class="countdown-number">25</span>
+                декември
+            {% else %}
+                <span class="countdown-number">{{ countdown.days }}</span>
+                {{ countdown.unit }} до Коледа
+            {% endif %}
+        </div>
+        <div>
+            <h2>{{ countdown.text }}</h2>
+            <p>Добре дошли в работилницата. Тук елфите въвеждат децата, които са писали
+               на Дядо Коледа, следят добрите и лошите им дела и подготвят подаръците.</p>
+        </div>
     </section>
 
-    <!-- Карти с връзки към частите на приложението -->
-    <section class="cards">
-        <a class="card card-link" href="{{ url_for('gifts.list_gifts') }}">
-            <span class="card-icon">🎁</span>
-            <h3>Подаръци</h3>
+    <!-- Връзки към частите на приложението -->
+    <ul class="sections">
+        <li>
+            <a href="{{ url_for('gifts.list_gifts') }}">Подаръци</a>
             <p>Каталог с играчки, книги, сладкиши и пъзели.</p>
-        </a>
-        <a class="card card-link" href="{{ url_for('children.list_children') }}">
-            <span class="card-icon">👧</span>
-            <h3>Деца</h3>
-            <p>Добри и лоши дела, писма до Дядо Коледа.</p>
-        </a>
-        <a class="card card-link" href="{{ url_for('main.sleigh_route') }}">
-            <span class="card-icon">🛷</span>
-            <h3>Маршрут на шейната</h3>
-            <p>Подаръците, подредени по градове.</p>
-        </a>
-        <a class="card card-link" href="{{ url_for('main.report') }}">
-            <span class="card-icon">📋</span>
-            <h3>Отчет</h3>
-            <p>Колко работа чака елфите в работилницата.</p>
-        </a>
-    </section>
+        </li>
+        <li>
+            <a href="{{ url_for('children.list_children') }}">Деца</a>
+            <p>Добри и лоши дела и писма до Дядо Коледа.</p>
+        </li>
+        <li>
+            <a href="{{ url_for('main.sleigh_route') }}">Маршрут на шейната</a>
+            <p>Децата, групирани по градове, и товарът на шейната.</p>
+        </li>
+        <li>
+            <a href="{{ url_for('main.report') }}">Отчет</a>
+            <p>Колко подаръка, часове работа и пари струва тази Коледа.</p>
+        </li>
+    </ul>
 {% endblock %}

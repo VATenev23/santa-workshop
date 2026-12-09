@@ -3,45 +3,47 @@
 {% block title %}{{ child.name }}{% endblock %}
 
 {% block content %}
-    <!-- Данни за детето -->
-    <section class="card">
-        <h2>{{ child.name }}, {{ child.age }} г., {{ child.city }}</h2>
-        <p>
-            Поведение: <strong>{{ child.behavior }}</strong> точки –
+    <!-- Данни за детето и точките за поведение -->
+    <section class="profile">
+        <div>
+            <h2>{{ child.name }}</h2>
+            <p class="muted">{{ child.age }} г. · {{ child.city }}</p>
             {% if child.is_nice %}
-                <span class="badge badge-nice">Добро дете</span>
+                <span class="status status-nice">Добро дете</span>
             {% else %}
-                <span class="badge badge-naughty">Лошо дете</span>
+                <span class="status status-naughty">Лошо дете</span>
             {% endif %}
-        </p>
-
-        <!-- Добро или лошо дело – изпраща полето type -->
-        <form class="inline-form" method="post" action="{{ url_for('children.deed', child_id=child.id) }}">
-            <button type="submit" class="btn btn-green" name="type" value="good">😇 Добро дело</button>
-            <button type="submit" class="btn btn-red" name="type" value="bad">😈 Лошо дело</button>
-        </form>
-    </section>
-
-    <!-- Писмото до Дядо Коледа -->
-    <section class="card">
-        <h3>✉️ Писмо до Дядо Коледа</h3>
-        <ul class="gift-list">
-            {% for gift in child.wishes %}
-                <li>{{ gift.describe() }}</li>
-            {% else %}
-                <li>Все още няма желания.</li>
-            {% endfor %}
-        </ul>
-
-        <div class="form-actions">
-            <a class="btn" href="{{ url_for('children.letter', child_id=child.id) }}">✍️ Напиши писмо</a>
-            {% if child.wishes %}
-                <form class="inline-form" method="post" action="{{ url_for('children.clear_letter', child_id=child.id) }}">
-                    <button type="submit" class="btn btn-light">🗑️ Изчисти писмото</button>
-                </form>
-            {% endif %}
+        </div>
+        <div class="score">
+            <span class="score-number">{{ child.behavior }}</span>
+            <span class="muted">точки за поведение</span>
         </div>
     </section>
 
-    <a href="{{ url_for('children.list_children') }}">← Към всички деца</a>
+    <!-- Добро или лошо дело – изпраща полето type -->
+    <form class="actions" method="post" action="{{ url_for('children.deed', child_id=child.id) }}">
+        <button type="submit" class="btn" name="type" value="good">Добро дело (+1)</button>
+        <button type="submit" class="btn btn-red" name="type" value="bad">Лошо дело (−1)</button>
+    </form>
+
+    <!-- Писмото до Дядо Коледа -->
+    <h3>Писмо до Дядо Коледа</h3>
+    <ul class="wish-list">
+        {% for gift in child.wishes %}
+            <li>{{ gift.describe() }}</li>
+        {% else %}
+            <li class="empty">Все още няма желания.</li>
+        {% endfor %}
+    </ul>
+
+    <div class="actions">
+        <a class="btn btn-outline" href="{{ url_for('children.letter', child_id=child.id) }}">Напиши писмо</a>
+        {% if child.wishes %}
+            <form class="inline-form" method="post" action="{{ url_for('children.clear_letter', child_id=child.id) }}">
+                <button type="submit" class="btn btn-outline">Изчисти писмото</button>
+            </form>
+        {% endif %}
+    </div>
+
+    <a class="back" href="{{ url_for('children.list_children') }}">← Всички деца</a>
 {% endblock %}

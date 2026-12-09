@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}Работилницата на Дядо Коледа{% endblock %}</title>
+    <link rel="icon" href="{{ url_for('static', filename='tree.svg') }}" type="image/svg+xml">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
@@ -11,13 +12,13 @@
     <header class="site-header">
         <div class="container">
             <h1 class="logo">
-                <a href="{{ url_for('main.index') }}">🎄 Работилницата на Дядо Коледа</a>
+                <img src="{{ url_for('static', filename='tree.svg') }}" alt="">
+                <a href="{{ url_for('main.index') }}">Работилницата на Дядо Коледа</a>
             </h1>
             <nav class="menu">
-                <a href="{{ url_for('main.index') }}">Начало</a>
                 <a href="{{ url_for('gifts.list_gifts') }}">Подаръци</a>
                 <a href="{{ url_for('children.list_children') }}">Деца</a>
-                <a href="{{ url_for('main.sleigh_route') }}">Маршрут на шейната</a>
+                <a href="{{ url_for('main.sleigh_route') }}">Шейна</a>
                 <a href="{{ url_for('main.report') }}">Отчет</a>
             </nav>
         </div>
@@ -36,7 +37,7 @@
     </main>
 
     <footer class="site-footer">
-        <div class="container">🎅 Весела Коледа! ❄️</div>
+        <div class="container">Работилницата на Дядо Коледа · Python и Flask</div>
     </footer>
 </body>
 </html>

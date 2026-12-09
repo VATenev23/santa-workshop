@@ -3,91 +3,110 @@
 {% block title %}Отчет{% endblock %}
 
 {% block content %}
-    <h2>📋 Отчет на работилницата</h2>
+    <h2>Отчет на работилницата</h2>
 
     <!-- Общи числа – изчислени от модела -->
-    <section class="stats">
-        <div class="stat"><span class="stat-value">{{ report.gift_count }}</span>подаръка</div>
-        <div class="stat"><span class="stat-value">{{ report.total_hours }} ч.</span>време за изработка</div>
-        <div class="stat"><span class="stat-value">{{ report.total_price_text }}</span>обща стойност</div>
+    <section class="figures">
+        <div class="figure">
+            <span class="figure-value">{{ report.gift_count }}</span>
+            <span class="figure-label">подаръка за изработка</span>
+        </div>
+        <div class="figure">
+            <span class="figure-value">{{ report.total_hours }} ч.</span>
+            <span class="figure-label">общо време</span>
+        </div>
+        <div class="figure">
+            <span class="figure-value">{{ report.total_price_text }}</span>
+            <span class="figure-label">обща стойност</span>
+        </div>
     </section>
 
     <!-- Добри и лоши деца -->
-    <section class="cards">
-        <div class="card">
-            <h3>😇 Добри деца</h3>
-            <ul>
+    <section class="columns">
+        <div>
+            <h3>Добри деца</h3>
+            <table>
                 {% for child in report.nice %}
-                    <li>{{ child.name }} ({{ child.city }})</li>
+                    <tr><td>{{ child.name }}</td><td class="muted">{{ child.city }}</td></tr>
                 {% else %}
-                    <li>Няма добри деца.</li>
+                    <tr><td class="empty">Няма добри деца.</td></tr>
                 {% endfor %}
-            </ul>
+            </table>
         </div>
-        <div class="card">
-            <h3>😈 Лоши деца</h3>
-            <ul>
+        <div>
+            <h3>Лоши деца</h3>
+            <table>
                 {% for child in report.naughty %}
-                    <li>{{ child.name }} ({{ child.city }})</li>
+                    <tr><td>{{ child.name }}</td><td class="muted">{{ child.city }}</td></tr>
                 {% else %}
-                    <li>Няма лоши деца.</li>
+                    <tr><td class="empty">Няма лоши деца.</td></tr>
                 {% endfor %}
-            </ul>
+            </table>
         </div>
     </section>
 
-    <!-- Какво получава всяко дете -->
-    <section class="card">
-        <h3>🎁 Доставки</h3>
-        {% for delivery in report.deliveries %}
-            <h4>{{ delivery.child.name }}</h4>
-            <ul class="gift-list">
-                {% for gift in delivery.gifts %}
-                    <li>{{ gift.describe() }}</li>
-                {% else %}
-                    <li>Писмото е празно.</li>
-                {% endfor %}
-            </ul>
-        {% else %}
-            <p class="empty">Няма доставки.</p>
-        {% endfor %}
-    </section>
+    <!-- Какво получава всяко дете: добрите – желанията си, лошите – въглен -->
+    <h3>Кой какво получава</h3>
+    <table>
+        <thead>
+            <tr><th>Дете</th><th>Подаръци</th></tr>
+        </thead>
+        <tbody>
+            {% for delivery in report.deliveries %}
+                <tr>
+                    <td>{{ delivery.child.name }}</td>
+                    <td>
+                        {% for gift in delivery.gifts %}
+                            {{ gift.describe() }}{% if not loop.last %}<br>{% endif %}
+                        {% else %}
+                            <span class="empty">Писмото е празно.</span>
+                        {% endfor %}
+                    </td>
+                </tr>
+            {% else %}
+                <tr><td colspan="2" class="empty">Няма деца.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
 
-    <!-- Брой подаръци по вид -->
-    <section class="card">
-        <h3>📦 Подаръци по вид</h3>
-        <table>
-            <thead>
-                <tr><th>Вид</th><th>Брой</th></tr>
-            </thead>
-            <tbody>
-                {% for category, count in report.by_category %}
-                    <tr><td>{{ category }}</td><td>{{ count }}</td></tr>
-                {% endfor %}
-            </tbody>
-        </table>
-    </section>
+    <section class="columns">
+        <!-- Брой подаръци по вид -->
+        <div>
+            <h3>Подаръци по вид</h3>
+            <table>
+                <thead>
+                    <tr><th>Вид</th><th class="number">Брой</th></tr>
+                </thead>
+                <tbody>
+                    {% for category, count in report.by_category %}
+                        <tr><td>{{ category }}</td><td class="number">{{ count }}</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
 
-    <!-- Разпределение на работата между елфите -->
-    <section class="card">
-        <h3>🧝 Елфи</h3>
-        <table>
-            <thead>
-                <tr><th>Име</th><th>Специалност</th><th>Задачи</th><th>Часове</th><th>Подаръци</th></tr>
-            </thead>
-            <tbody>
-                {% for elf in report.elves %}
-                    <tr>
-                        <td>{{ elf.name }}</td>
-                        <td>{{ elf.specialty_label }}</td>
-                        <td>{{ elf.task_count }}</td>
-                        <td>{{ elf.total_hours }} ч.</td>
-                        <td>{% for gift in elf.tasks %}{{ gift.name }}{% if not loop.last %}, {% endif %}{% else %}—{% endfor %}</td>
-                    </tr>
-                {% else %}
-                    <tr><td colspan="5" class="empty">Няма елфи.</td></tr>
-                {% endfor %}
-            </tbody>
-        </table>
+        <!-- Разпределение на работата между елфите -->
+        <div>
+            <h3>Елфи</h3>
+            <table>
+                <thead>
+                    <tr><th>Елф</th><th>Специалност</th><th class="number">Часове</th></tr>
+                </thead>
+                <tbody>
+                    {% for elf in report.elves %}
+                        <tr>
+                            <td>
+                                {{ elf.name }}<br>
+                                <span class="muted">
+                                    {% for gift in elf.tasks %}{{ gift.name }}{% if not loop.last %}, {% endif %}{% else %}без задачи{% endfor %}
+                                </span>
+                            </td>
+                            <td>{{ elf.specialty_label }}</td>
+                            <td class="number">{{ elf.total_hours }} ч.</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
     </section>
 {% endblock %}

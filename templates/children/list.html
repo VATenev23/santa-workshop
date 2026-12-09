@@ -4,17 +4,17 @@
 
 {% block content %}
     <div class="page-head">
-        <h2>👧 Деца</h2>
-        <a class="btn" href="{{ url_for('children.new_child') }}">➕ Добави дете</a>
+        <h2>Деца</h2>
+        <a class="btn" href="{{ url_for('children.new_child') }}">Ново дете</a>
     </div>
 
     <table>
         <thead>
             <tr>
                 <th>Име</th>
-                <th>Възраст</th>
+                <th class="number">Възраст</th>
                 <th>Град</th>
-                <th>Поведение</th>
+                <th class="number">Точки</th>
                 <th>Статус</th>
                 <th>Желания</th>
             </tr>
@@ -23,17 +23,17 @@
             {% for child in children %}
                 <tr>
                     <td><a href="{{ url_for('children.detail', child_id=child.id) }}">{{ child.name }}</a></td>
-                    <td>{{ child.age }}</td>
+                    <td class="number">{{ child.age }}</td>
                     <td>{{ child.city }}</td>
-                    <td>{{ child.behavior }}</td>
+                    <td class="number">{{ child.behavior }}</td>
                     <td>
                         {% if child.is_nice %}
-                            <span class="badge badge-nice">Добро дете</span>
+                            <span class="status status-nice">добро</span>
                         {% else %}
-                            <span class="badge badge-naughty">Лошо дете</span>
+                            <span class="status status-naughty">лошо</span>
                         {% endif %}
                     </td>
-                    <td>
+                    <td class="muted">
                         <!-- Имената на подаръците, разделени със запетая -->
                         {% for gift in child.wishes %}{{ gift.name }}{% if not loop.last %}, {% endif %}{% else %}—{% endfor %}
                     </td>

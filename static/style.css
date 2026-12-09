@@ -1,354 +1,515 @@
 /* =========================================================
-   Коледен дизайн на Работилницата на Дядо Коледа
+   Работилницата на Дядо Коледа – стилове
+   Цветове: тъмнозелено, червено, кремаво бяло и златно.
    ========================================================= */
 
-/* ---------- 1. Цветове (променливи) ---------- */
 :root {
-    --red: #b3001b;
-    --red-dark: #8a0015;
-    --green: #1f6f43;
-    --green-light: #e6f3ec;
-    --gold: #d4a017;
+    --green: #1f3d2f;
+    --green-light: #2f6a47;
+    --red: #9b2c2c;
+    --gold: #b8912f;
+    --paper: #f8f5ee;
     --white: #ffffff;
-    --snow: #f7f5f0;
-    --text: #2b2b2b;
-    --muted: #6b6b6b;
-    --border: #e2ddd2;
+    --ink: #2b2722;
+    --muted: #6f675d;
+    --line: #ddd5c6;
 }
 
-/* ---------- 2. Общи настройки ---------- */
-* { box-sizing: border-box; }
+/* ---------- Основа ---------- */
+
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
+    background: var(--paper);
+    color: var(--ink);
     font-family: "Segoe UI", Arial, sans-serif;
     font-size: 16px;
-    line-height: 1.5;
-    color: var(--text);
-    background: var(--snow);
+    line-height: 1.55;
 }
 
-a { color: var(--green); }
+h1, h2, h3 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    color: var(--green);
+    line-height: 1.25;
+}
 
-h2, h3, h4 {
+h2 {
+    font-size: 1.8rem;
+    margin: 0 0 1rem;
+}
+
+h3 {
+    font-size: 1.25rem;
+    margin: 2rem 0 0.75rem;
+}
+
+a {
+    color: var(--green-light);
+}
+
+a:hover {
     color: var(--red);
-    margin-top: 0;
 }
 
 .container {
-    max-width: 1000px;
+    max-width: 980px;
     margin: 0 auto;
-    padding: 0 20px;
+    padding: 0 1.25rem;
 }
 
 main.container {
-    padding-top: 24px;
-    padding-bottom: 40px;
+    padding-top: 2rem;
+    padding-bottom: 3rem;
+    min-height: 70vh;
 }
 
-/* ---------- 3. Заглавна лента и меню ---------- */
+.muted {
+    color: var(--muted);
+}
+
+/* ---------- Заглавие и меню ---------- */
+
 .site-header {
-    background: var(--red);
-    border-bottom: 5px solid var(--gold);
-    padding: 14px 0;
+    background: var(--green);
+    border-bottom: 3px solid var(--gold);
 }
 
 .site-header .container {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    padding-top: 0.9rem;
+    padding-bottom: 0.9rem;
 }
 
 .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
     margin: 0;
-    font-size: 1.5em;
+    font-size: 1.35rem;
 }
 
 .logo a {
-    color: var(--white);
+    color: var(--paper);
     text-decoration: none;
+}
+
+.logo img {
+    height: 34px;
 }
 
 .menu a {
-    color: var(--white);
+    color: #e9e2d0;
     text-decoration: none;
-    padding: 6px 12px;
-    border-radius: 20px;
+    margin-left: 1.25rem;
+    padding-bottom: 3px;
 }
 
-.menu a:hover { background: var(--green); }
-
-/* ---------- 4. Долна лента ---------- */
-.site-footer {
-    background: var(--green);
+.menu a:hover {
     color: var(--white);
-    text-align: center;
-    padding: 14px 0;
-    border-top: 5px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
 }
 
-/* ---------- 5. Съобщения (flash) ---------- */
+/* ---------- Долен колонтитул ---------- */
+
+.site-footer {
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.9rem;
+    padding: 1.25rem 0;
+}
+
+/* ---------- Съобщения (flash) ---------- */
+
 .flash {
-    padding: 12px 16px;
-    margin-bottom: 16px;
-    border-radius: 8px;
-    border-left: 6px solid;
-    font-weight: bold;
+    padding: 0.7rem 1rem;
+    margin-bottom: 1.25rem;
+    border-left: 4px solid;
+    background: var(--white);
 }
 
 .flash-success {
-    background: var(--green-light);
-    border-color: var(--green);
+    border-color: var(--green-light);
     color: var(--green);
 }
 
 .flash-error {
-    background: #fde8eb;
     border-color: var(--red);
     color: var(--red);
+    background: #fbeeee;
 }
 
-/* ---------- 6. Начална страница ---------- */
-.hero {
-    text-align: center;
-    background: var(--white);
-    border: 2px dashed var(--gold);
-    border-radius: 12px;
-    padding: 30px 20px;
-    margin-bottom: 24px;
+/* ---------- Заглавие на страница с бутон ---------- */
+
+.page-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 1.25rem;
+}
+
+.page-head h2 {
+    margin-bottom: 0.6rem;
+}
+
+/* ---------- Начална страница ---------- */
+
+.intro {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    padding: 1rem 0 2rem;
+    border-bottom: 1px solid var(--line);
 }
 
 .countdown {
-    font-size: 2em;
-    font-weight: bold;
-    color: var(--green);
-    margin: 10px 0 0;
+    text-align: center;
+    min-width: 170px;
+    padding: 1rem 1.5rem;
+    border: 1px solid var(--gold);
+    background: var(--white);
 }
 
-.big-emoji {
-    font-size: 4em;
+.countdown-number {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 4rem;
+    line-height: 1;
+    color: var(--red);
+}
+
+.sections {
+    list-style: none;
+    padding: 0;
     margin: 0;
 }
 
-/* ---------- 7. Карти ---------- */
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 16px;
-    margin-bottom: 24px;
+.sections li {
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--line);
 }
 
-.card {
-    background: var(--white);
-    border: 1px solid var(--border);
-    border-top: 4px solid var(--green);
-    border-radius: 10px;
-    padding: 18px 20px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
-}
-
-.cards .card { margin-bottom: 0; }
-
-.card-link {
-    display: block;
-    color: var(--text);
+.sections a {
+    font-family: Georgia, serif;
+    font-size: 1.2rem;
     text-decoration: none;
-    text-align: center;
 }
 
-.card-link:hover {
-    border-top-color: var(--red);
-    transform: translateY(-3px);
+.sections p {
+    margin: 0.2rem 0 0;
+    color: var(--muted);
 }
 
-.card-icon { font-size: 2.5em; }
+/* ---------- Числа в отчета и шейната ---------- */
 
-/* ---------- 8. Статистики (отчет и шейна) ---------- */
-.stats {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-    gap: 16px;
-    margin-bottom: 24px;
+.figures {
+    display: flex;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 1.5rem;
 }
 
-.stat {
-    background: var(--green);
-    color: var(--white);
-    border-radius: 10px;
-    padding: 16px;
-    text-align: center;
+.figure {
+    flex: 1;
+    padding: 1rem 1.25rem;
+    border-left: 1px solid var(--line);
 }
 
-.stat-value {
+.figure:first-child {
+    border-left: none;
+    padding-left: 0;
+}
+
+.figure-value {
     display: block;
-    font-size: 1.6em;
-    font-weight: bold;
-    color: var(--gold);
+    font-family: Georgia, serif;
+    font-size: 1.9rem;
+    color: var(--green);
 }
 
-/* ---------- 9. Таблици ---------- */
+.figure-label {
+    color: var(--muted);
+    font-size: 0.9rem;
+}
+
+/* ---------- Две колони ---------- */
+
+.columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.columns h3 {
+    margin-top: 0;
+}
+
+/* ---------- Таблици ---------- */
+
 table {
     width: 100%;
     border-collapse: collapse;
     background: var(--white);
-    margin-bottom: 20px;
+    border: 1px solid var(--line);
 }
 
 th, td {
-    padding: 10px 12px;
     text-align: left;
-    border-bottom: 1px solid var(--border);
+    padding: 0.6rem 0.8rem;
+    border-bottom: 1px solid var(--line);
+    vertical-align: top;
 }
 
 th {
-    background: var(--green);
-    color: var(--white);
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    font-weight: 600;
+    background: #f1ece1;
 }
 
-tbody tr:nth-child(even) { background: var(--snow); }
-tbody tr:hover { background: #fff6dc; }
+tr:last-child td {
+    border-bottom: none;
+}
 
-.empty,
-.muted {
+td.number, th.number {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.empty {
     color: var(--muted);
     font-style: italic;
 }
 
-/* ---------- 10. Бутони ---------- */
+/* ---------- Филтър по вид ---------- */
+
+.filters {
+    margin-bottom: 1rem;
+}
+
+.filters a {
+    display: inline-block;
+    margin: 0 0.4rem 0.4rem 0;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--line);
+    background: var(--white);
+    color: var(--ink);
+    text-decoration: none;
+    font-size: 0.95rem;
+}
+
+.filters a.active {
+    background: var(--green);
+    border-color: var(--green);
+    color: var(--white);
+}
+
+/* ---------- Етикети за статус ---------- */
+
+.status {
+    font-size: 0.9rem;
+    white-space: nowrap;
+}
+
+.status-nice {
+    color: var(--green-light);
+}
+
+.status-naughty {
+    color: var(--red);
+}
+
+.status::before {
+    content: "";
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-right: 6px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* ---------- Бутони ---------- */
+
 .btn {
     display: inline-block;
-    background: var(--red);
+    padding: 0.5rem 1.1rem;
+    border: 1px solid var(--green);
+    border-radius: 3px;
+    background: var(--green);
     color: var(--white);
-    border: none;
-    border-radius: 6px;
-    padding: 9px 18px;
-    font-size: 1em;
+    font: inherit;
     text-decoration: none;
     cursor: pointer;
 }
 
-.btn:hover { background: var(--red-dark); }
-.btn-green { background: var(--green); }
-.btn-red { background: var(--red); }
-
-.btn-light {
-    background: var(--white);
-    color: var(--red);
-    border: 2px solid var(--red);
-}
-
-/* ---------- 11. Значки (badge) ---------- */
-.badge {
-    display: inline-block;
-    padding: 2px 10px;
-    border-radius: 12px;
-    font-size: 0.85em;
-    background: var(--gold);
+.btn:hover {
+    background: var(--green-light);
     color: var(--white);
 }
 
-.badge-nice { background: var(--green); }
-.badge-naughty { background: var(--red); }
+.btn-outline {
+    background: transparent;
+    color: var(--green);
+}
 
-/* ---------- 12. Форми ---------- */
-.form { max-width: 500px; }
+.btn-outline:hover {
+    background: var(--white);
+    color: var(--green);
+}
+
+.btn-red {
+    background: var(--red);
+    border-color: var(--red);
+}
+
+.btn-red:hover {
+    background: #b23a3a;
+}
+
+/* ---------- Форми ---------- */
+
+.form {
+    max-width: 460px;
+    padding: 1.5rem;
+    background: var(--white);
+    border: 1px solid var(--line);
+}
 
 .form label {
     display: block;
-    font-weight: bold;
-    margin-top: 12px;
+    margin: 1rem 0 0.3rem;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.form label:first-of-type {
+    margin-top: 0;
 }
 
 .form input[type="text"],
 .form input[type="number"] {
     width: 100%;
-    padding: 8px 10px;
-    margin-top: 4px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    font-size: 1em;
+    padding: 0.5rem 0.6rem;
+    border: 1px solid #c9bfae;
+    border-radius: 3px;
+    font: inherit;
+    background: var(--white);
 }
 
-.form input:focus { outline: 2px solid var(--gold); }
+.form input:focus {
+    outline: 2px solid var(--gold);
+    border-color: var(--gold);
+}
 
-.form-actions {
+.actions {
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 12px;
-    margin-top: 18px;
+    gap: 1rem;
+    margin-top: 1.5rem;
 }
 
 .inline-form {
-    display: inline-flex;
-    gap: 10px;
-    margin: 0;
-}
-
-/* ---------- 13. Филтри и избор на вид ---------- */
-.page-head {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 12px;
-}
-
-.filters,
-.choices {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 16px;
-}
-
-.filters a {
-    padding: 5px 14px;
-    border: 2px solid var(--green);
-    border-radius: 20px;
-    text-decoration: none;
-}
-
-.filters a.active {
-    background: var(--green);
-    color: var(--white);
-}
-
-/* ---------- 14. Писмо – подаръци за избор ---------- */
-.option {
-    padding: 8px 0;
-    border-bottom: 1px dashed var(--border);
-}
-
-.form .option label {
     display: inline;
+}
+
+/* ---------- Писмо: списък с подаръци ---------- */
+
+.option {
+    display: flex;
+    align-items: baseline;
+    gap: 0.6rem;
+    padding: 0.55rem 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.option label {
+    margin: 0;
     font-weight: normal;
+    flex: 1;
 }
 
 .option-disabled label {
     color: var(--muted);
-    text-decoration: line-through;
 }
 
 .note {
-    display: block;
-    font-size: 0.85em;
+    font-size: 0.85rem;
     color: var(--red);
 }
 
-.gift-list li { margin-bottom: 4px; }
+/* ---------- Страница на дете ---------- */
 
-/* ---------- 15. Малки екрани ---------- */
-@media (max-width: 600px) {
-    .logo { font-size: 1.2em; }
-    .countdown { font-size: 1.4em; }
+.profile {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 1.5rem;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--line);
+}
 
-    th, td {
-        padding: 6px;
-        font-size: 0.9em;
+.profile h2 {
+    margin-bottom: 0.25rem;
+}
+
+.score {
+    text-align: right;
+}
+
+.score-number {
+    display: block;
+    font-family: Georgia, serif;
+    font-size: 2.4rem;
+    line-height: 1;
+}
+
+.wish-list {
+    padding-left: 1.2rem;
+}
+
+.wish-list li {
+    margin-bottom: 0.3rem;
+}
+
+.back {
+    display: inline-block;
+    margin-top: 2rem;
+}
+
+/* ---------- Малки екрани ---------- */
+
+@media (max-width: 700px) {
+    .intro, .profile {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .columns {
+        grid-template-columns: 1fr;
+    }
+
+    .figures {
+        flex-direction: column;
+    }
+
+    .figure, .figure:first-child {
+        border-left: none;
+        padding-left: 0;
+    }
+
+    .menu a {
+        margin: 0 1rem 0 0;
     }
 }

@@ -4,8 +4,8 @@
 
 {% block content %}
     <div class="page-head">
-        <h2>🎁 Каталог с подаръци</h2>
-        <a class="btn" href="{{ url_for('gifts.new_gift') }}">➕ Добави подарък</a>
+        <h2>Каталог с подаръци</h2>
+        <a class="btn" href="{{ url_for('gifts.new_gift') }}">Нов подарък</a>
     </div>
 
     <!-- Филтър по вид подарък; избраният вид е маркиран -->
@@ -18,24 +18,25 @@
         {% endfor %}
     </nav>
 
+    <!-- Подаръците са подредени по цена (sorted() в модела) -->
     <table>
         <thead>
             <tr>
                 <th>Име</th>
                 <th>Вид</th>
                 <th>Детайли</th>
-                <th>Цена</th>
-                <th>Време</th>
+                <th class="number">Изработка</th>
+                <th class="number">Цена</th>
             </tr>
         </thead>
         <tbody>
             {% for gift in catalog.gifts %}
                 <tr>
                     <td>{{ gift.name }}</td>
-                    <td><span class="badge">{{ gift.category() }}</span></td>
-                    <td>{{ gift.details() }}</td>
-                    <td>{{ gift.price_text }}</td>
-                    <td>{{ gift.production_time() }} ч.</td>
+                    <td>{{ gift.category() }}</td>
+                    <td class="muted">{{ gift.details() }}</td>
+                    <td class="number">{{ gift.production_time() }} ч.</td>
+                    <td class="number">{{ gift.price_text }}</td>
                 </tr>
             {% else %}
                 <tr>

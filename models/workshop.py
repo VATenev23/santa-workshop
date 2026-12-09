@@ -156,12 +156,15 @@ class Workshop:
             christmas = date(today.year + 1, 12, 25)  # следващата година
         days = (christmas - today).days
         if days == 0:
-            text = "Весела Коледа! 🎄"
+            text = "Весела Коледа!"
+            unit = "дни"
         elif days == 1:
             text = "До Коледа остава 1 ден!"
+            unit = "ден"
         else:
             text = f"До Коледа остават {days} дни!"
-        return {"days": days, "text": text}
+            unit = "дни"
+        return {"days": days, "text": text, "unit": unit}
 
     # ---------- Отчет ----------
 

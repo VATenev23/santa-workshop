@@ -3,18 +3,17 @@
 {% block title %}Писмо – {{ child.name }}{% endblock %}
 
 {% block content %}
-    <h2>✉️ Писмо до Дядо Коледа от {{ child.name }}</h2>
+    <h2>Писмо до Дядо Коледа</h2>
+    <p class="muted">от {{ child.name }}, {{ child.age }} г.</p>
 
     {% if child.wishes_left == 0 %}
         <!-- Писмото вече има максималния брой желания -->
-        <section class="card">
-            <p>Писмото е пълно – вече има максималния брой желания. За да избереш други подаръци, първо изчисти писмото.</p>
-            <form class="inline-form" method="post" action="{{ url_for('children.clear_letter', child_id=child.id) }}">
-                <button type="submit" class="btn btn-light">🗑️ Изчисти писмото</button>
-            </form>
-        </section>
+        <p>Писмото е пълно. За да избереш други подаръци, първо го изчисти.</p>
+        <form class="inline-form" method="post" action="{{ url_for('children.clear_letter', child_id=child.id) }}">
+            <button type="submit" class="btn btn-outline">Изчисти писмото</button>
+        </form>
     {% else %}
-        <form class="card form" method="post" action="{{ url_for('children.letter', child_id=child.id) }}">
+        <form class="form" method="post" action="{{ url_for('children.letter', child_id=child.id) }}">
             <p>Можеш да избереш още <strong>{{ child.wishes_left }}</strong>.</p>
 
             <!-- Един ред за всеки подарък от каталога -->
@@ -23,7 +22,8 @@
                     <input type="checkbox" id="gift-{{ option.gift.id }}" name="gift_ids"
                            value="{{ option.gift.id }}" {% if not option.allowed %}disabled{% endif %}>
                     <label for="gift-{{ option.gift.id }}">
-                        {{ option.gift.describe() }} – {{ option.gift.price_text }}
+                        {{ option.gift.name }}
+                        <span class="muted">· {{ option.gift.category() }} · {{ option.gift.price_text }}</span>
                     </label>
                     {% if option.note %}
                         <span class="note">{{ option.note }}</span>
@@ -33,11 +33,11 @@
                 <p class="empty">В каталога още няма подаръци.</p>
             {% endfor %}
 
-            <div class="form-actions">
-                <button type="submit" class="btn">🎅 Изпрати писмото</button>
+            <div class="actions">
+                <button type="submit" class="btn">Изпрати писмото</button>
             </div>
         </form>
     {% endif %}
 
-    <a href="{{ url_for('children.detail', child_id=child.id) }}">← Обратно към {{ child.name }}</a>
+    <a class="back" href="{{ url_for('children.detail', child_id=child.id) }}">← Обратно към {{ child.name }}</a>
 {% endblock %}

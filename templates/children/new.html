@@ -3,20 +3,21 @@
 {% block title %}Ново дете{% endblock %}
 
 {% block content %}
-    <h2>👧 Ново дете</h2>
+    <h2>Ново дете</h2>
 
-    <form class="card form" method="post" action="{{ url_for('children.new_child') }}">
+    <!-- Проверката на данните се прави в модела (Child), не тук -->
+    <form class="form" method="post" action="{{ url_for('children.new_child') }}">
         <label for="name">Име</label>
         <input type="text" id="name" name="name" value="{{ form.get('name', '') }}" required>
 
-        <label for="age">Възраст</label>
+        <label for="age">Възраст (от 1 до 14 години)</label>
         <input type="number" id="age" name="age" value="{{ form.get('age', '') }}" required>
 
         <label for="city">Град</label>
         <input type="text" id="city" name="city" value="{{ form.get('city', '') }}" required>
 
-        <div class="form-actions">
-            <button type="submit" class="btn">💾 Запази</button>
+        <div class="actions">
+            <button type="submit" class="btn">Запази</button>
             <a href="{{ url_for('children.list_children') }}">Отказ</a>
         </div>
     </form>
