@@ -1,0 +1,140 @@
+{
+  "gifts": [
+    {
+      "category": "Играчка",
+      "id": 1,
+      "name": "Дървено влакче",
+      "price": 25.0,
+      "min_age": 3
+    },
+    {
+      "category": "Играчка",
+      "id": 2,
+      "name": "Дрон с камера",
+      "price": 80.0,
+      "min_age": 10
+    },
+    {
+      "category": "Играчка",
+      "id": 3,
+      "name": "Плюшено мече",
+      "price": 18.0,
+      "min_age": 1
+    },
+    {
+      "category": "Книга",
+      "id": 4,
+      "name": "Малкият принц",
+      "price": 12.5,
+      "pages": 120
+    },
+    {
+      "category": "Книга",
+      "id": 5,
+      "name": "Хари Потър",
+      "price": 24.0,
+      "pages": 350
+    },
+    {
+      "category": "Книга",
+      "id": 6,
+      "name": "Голямата енциклопедия",
+      "price": 45.0,
+      "pages": 1600
+    },
+    {
+      "category": "Сладкиш",
+      "id": 7,
+      "name": "Шоколад",
+      "price": 4.2,
+      "weight_g": 250.0
+    },
+    {
+      "category": "Сладкиш",
+      "id": 8,
+      "name": "Кутия меденки",
+      "price": 15.0,
+      "weight_g": 3000.0
+    },
+    {
+      "category": "Сладкиш",
+      "id": 9,
+      "name": "Бонбони",
+      "price": 3.5,
+      "weight_g": 300.0
+    },
+    {
+      "category": "Пъзел",
+      "id": 10,
+      "name": "Карта на света",
+      "price": 30.0,
+      "pieces": 3000
+    }
+  ],
+  "children": [
+    {
+      "id": 1,
+      "name": "Мария",
+      "age": 7,
+      "city": "София",
+      "behavior": 3,
+      "wishes": [
+        1,
+        6,
+        8
+      ]
+    },
+    {
+      "id": 2,
+      "name": "Иван",
+      "age": 10,
+      "city": "Пловдив",
+      "behavior": 1,
+      "wishes": [
+        2,
+        10,
+        5
+      ]
+    },
+    {
+      "id": 3,
+      "name": "Петя",
+      "age": 4,
+      "city": "Варна",
+      "behavior": 2,
+      "wishes": [
+        3,
+        7
+      ]
+    },
+    {
+      "id": 4,
+      "name": "Георги",
+      "age": 9,
+      "city": "София",
+      "behavior": -2,
+      "wishes": [
+        1,
+        9
+      ]
+    },
+    {
+      "id": 5,
+      "name": "Никол",
+      "age": 12,
+      "city": "Пловдив",
+      "behavior": 0,
+      "wishes": []
+    },
+    {
+      "id": 6,
+      "name": "Стефан",
+      "age": 8,
+      "city": "Бургас",
+      "behavior": -1,
+      "wishes": [
+        4
+      ]
+    }
+  ]
+}
